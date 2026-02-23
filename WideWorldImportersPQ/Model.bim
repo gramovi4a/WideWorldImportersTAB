@@ -1,0 +1,217 @@
+{
+  "name": "SemanticModel",
+  "compatibilityLevel": 1500,
+  "model": {
+    "culture": "ru-RU",
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/IdeaPadJulija\\SQLDB_MULTI;WideWorldImporters",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "IdeaPadJulija\\SQLDB_MULTI",
+            "database": "WideWorldImporters"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "ServiceAccount",
+          "kind": "SQL",
+          "path": "ideapadjulija\\sqldb_multi;WideWorldImporters",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "Transaction Types",
+        "columns": [
+          {
+            "name": "TransactionTypeID",
+            "dataType": "int64",
+            "sourceColumn": "TransactionTypeID"
+          },
+          {
+            "name": "Transaction Type",
+            "dataType": "string",
+            "sourceColumn": "Transaction Type"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/IdeaPadJulija\\SQLDB_MULTI;WideWorldImporters\",",
+                "    Application_TransactionTypes = Source{[Schema=\"Application\",Item=\"TransactionTypes\"]}[Data],",
+                "    #\"Removed Other Columns\" = Table.SelectColumns(Application_TransactionTypes,{\"TransactionTypeID\", \"TransactionTypeName\"}),",
+                "    #\"Renamed Columns\" = Table.RenameColumns(#\"Removed Other Columns\",{{\"TransactionTypeName\", \"Transaction Type\"}})",
+                "in",
+                "    #\"Renamed Columns\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Customer Categories",
+        "columns": [
+          {
+            "name": "CustomerCategoryID",
+            "dataType": "int64",
+            "sourceColumn": "CustomerCategoryID"
+          },
+          {
+            "name": "Customer Category",
+            "dataType": "string",
+            "sourceColumn": "Customer Category"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/IdeaPadJulija\\SQLDB_MULTI;WideWorldImporters\",",
+                "    Sales_CustomerCategories = Source{[Schema=\"Sales\",Item=\"CustomerCategories\"]}[Data],",
+                "    #\"Removed Other Columns\" = Table.SelectColumns(Sales_CustomerCategories,{\"CustomerCategoryID\", \"CustomerCategoryName\"}),",
+                "    #\"Renamed Columns\" = Table.RenameColumns(#\"Removed Other Columns\",{{\"CustomerCategoryName\", \"Customer Category\"}})",
+                "in",
+                "    #\"Renamed Columns\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Customers",
+        "columns": [
+          {
+            "name": "CustomerID",
+            "dataType": "int64",
+            "sourceColumn": "CustomerID"
+          },
+          {
+            "name": "Customer Name",
+            "dataType": "string",
+            "sourceColumn": "Customer Name"
+          },
+          {
+            "name": "CustomerCategoryID",
+            "dataType": "int64",
+            "sourceColumn": "CustomerCategoryID"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/IdeaPadJulija\\SQLDB_MULTI;WideWorldImporters\",",
+                "    Sales_Customers = Source{[Schema=\"Sales\",Item=\"Customers\"]}[Data],",
+                "    #\"Removed Other Columns\" = Table.SelectColumns(Sales_Customers,{\"CustomerID\", \"CustomerName\", \"CustomerCategoryID\"}),",
+                "    #\"Renamed Columns\" = Table.RenameColumns(#\"Removed Other Columns\",{{\"CustomerName\", \"Customer Name\"}})",
+                "in",
+                "    #\"Renamed Columns\""
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Customer Transactions",
+        "columns": [
+          {
+            "name": "CustomerTransactionID",
+            "dataType": "int64",
+            "sourceColumn": "CustomerTransactionID"
+          },
+          {
+            "name": "CustomerID",
+            "dataType": "int64",
+            "sourceColumn": "CustomerID"
+          },
+          {
+            "name": "TransactionTypeID",
+            "dataType": "int64",
+            "sourceColumn": "TransactionTypeID"
+          },
+          {
+            "name": "InvoiceID",
+            "dataType": "int64",
+            "sourceColumn": "InvoiceID"
+          },
+          {
+            "name": "Transaction Date",
+            "dataType": "dateTime",
+            "sourceColumn": "Transaction Date"
+          },
+          {
+            "name": "Transaction Amount",
+            "dataType": "double",
+            "sourceColumn": "Transaction Amount"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/IdeaPadJulija\\SQLDB_MULTI;WideWorldImporters\",",
+                "    Sales_CustomerTransactions = Source{[Schema=\"Sales\",Item=\"CustomerTransactions\"]}[Data],",
+                "    #\"Removed Other Columns\" = Table.SelectColumns(Sales_CustomerTransactions,{\"CustomerTransactionID\", \"CustomerID\", \"TransactionTypeID\", \"InvoiceID\", \"TransactionDate\", \"TransactionAmount\"}),",
+                "    #\"Renamed Columns\" = Table.RenameColumns(#\"Removed Other Columns\",{{\"TransactionDate\", \"Transaction Date\"}, {\"TransactionAmount\", \"Transaction Amount\"}})",
+                "in",
+                "    #\"Renamed Columns\""
+              ]
+            }
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "d1bd8971-fd2b-435d-afc7-c78fc115a854",
+        "fromTable": "Customer Transactions",
+        "fromColumn": "TransactionTypeID",
+        "toTable": "Transaction Types",
+        "toColumn": "TransactionTypeID"
+      },
+      {
+        "name": "3a69e6c4-a050-4628-8fcd-cd46f32bd7ce",
+        "fromTable": "Customers",
+        "fromColumn": "CustomerCategoryID",
+        "toTable": "Customer Categories",
+        "toColumn": "CustomerCategoryID"
+      },
+      {
+        "name": "d40d620c-ac55-4c75-b84b-006406a623fc",
+        "fromTable": "Customer Transactions",
+        "fromColumn": "CustomerID",
+        "toTable": "Customers",
+        "toColumn": "CustomerID"
+      }
+    ],
+    "annotations": [
+      {
+        "name": "ClientCompatibilityLevel",
+        "value": "600"
+      }
+    ]
+  },
+  "id": "SemanticModel"
+}

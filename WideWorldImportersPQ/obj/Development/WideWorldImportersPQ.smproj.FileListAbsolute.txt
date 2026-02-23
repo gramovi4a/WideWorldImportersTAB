@@ -1,0 +1,8 @@
+C:\Users\julij\source\repos\WideWorldImportersTAB\WideWorldImportersPQ\bin\Model.asdatabase
+C:\Users\julij\source\repos\WideWorldImportersTAB\WideWorldImportersPQ\bin\Model.deploymenttargets
+C:\Users\julij\source\repos\WideWorldImportersTAB\WideWorldImportersPQ\bin\Model.deploymentoptions
+C:\Users\julij\source\repos\WideWorldImportersTAB\WideWorldImportersPQ\obj\Development\WideWorldImportersPQ.smproj.AssemblyReference.cache
+C:\Users\julij\source\repos\WideWorldImportersTAB\WideWorldImportersPQ\obj\Development\WideWorldImportersPQ.smproj.CoreCompileInputs.cache
+C:\Users\julij\source\repos\WideWorldImportersTAB\WideWorldImportersPQ\obj\Development\Model.asdatabase
+C:\Users\julij\source\repos\WideWorldImportersTAB\WideWorldImportersPQ\obj\Development\Model.deploymentoptions
+C:\Users\julij\source\repos\WideWorldImportersTAB\WideWorldImportersPQ\obj\Development\Model.deploymenttargets

@@ -1,0 +1,33 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36623.8
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{6870E480-7721-4708-BFB8-9AE898AA21B3}") = "WideWorldImportersTAB", "WideWorldImportersTAB\WideWorldImportersTAB.smproj", "{8CE414BB-95B2-4C99-9E03-51BA72086E22}"
+EndProject
+Project("{6870E480-7721-4708-BFB8-9AE898AA21B3}") = "WideWorldImportersDQ", "WideWorldImportersDQ\WideWorldImportersDQ.smproj", "{A0537FB0-EB1E-45B8-9E36-2081559882C1}"
+EndProject
+Project("{6870E480-7721-4708-BFB8-9AE898AA21B3}") = "WideWorldImportersPQ", "WideWorldImportersPQ\WideWorldImportersPQ.smproj", "{BCAE87F0-38DA-4DBB-BC13-AB5C1698F352}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Development|x86 = Development|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8CE414BB-95B2-4C99-9E03-51BA72086E22}.Development|x86.ActiveCfg = Development|x86
+		{8CE414BB-95B2-4C99-9E03-51BA72086E22}.Development|x86.Build.0 = Development|x86
+		{8CE414BB-95B2-4C99-9E03-51BA72086E22}.Development|x86.Deploy.0 = Development|x86
+		{A0537FB0-EB1E-45B8-9E36-2081559882C1}.Development|x86.ActiveCfg = Development|x86
+		{A0537FB0-EB1E-45B8-9E36-2081559882C1}.Development|x86.Build.0 = Development|x86
+		{A0537FB0-EB1E-45B8-9E36-2081559882C1}.Development|x86.Deploy.0 = Development|x86
+		{BCAE87F0-38DA-4DBB-BC13-AB5C1698F352}.Development|x86.ActiveCfg = Development|x86
+		{BCAE87F0-38DA-4DBB-BC13-AB5C1698F352}.Development|x86.Build.0 = Development|x86
+		{BCAE87F0-38DA-4DBB-BC13-AB5C1698F352}.Development|x86.Deploy.0 = Development|x86
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {0B5D9CC2-4EC9-4B4B-83A1-892BF2F170E3}
+	EndGlobalSection
+EndGlobal
